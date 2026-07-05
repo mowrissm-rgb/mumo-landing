@@ -1,7 +1,10 @@
-// Where the "Launch MUMO" buttons send people. Swap this to the public
-// Streamlit Cloud URL once the migrated repo (mowrissm-rgb/MUMO-v0.1) is
-// redeployed there — this is the only line that needs to change.
-export const MUMO_APP_URL = "http://localhost:8506";
+// Where the "Launch MUMO" buttons + the post-login handoff send people —
+// the live Streamlit chat app (mowrissm-rgb/MUMO-v0.1 on Streamlit Cloud).
+// The Streamlit app MUST be set to "public" in its Streamlit Cloud sharing
+// settings, or visitors hit Streamlit's own viewer-auth wall before the
+// Supabase ?rt= handoff can log them in.
+export const MUMO_APP_URL =
+  "https://mumo-v01-6jxmuk7oaivyvvqmlcmvi2.streamlit.app";
 
 // The same looping cinematic clips used in the Streamlit app's intro/login
 // pages (src/mumo_chat.py: INTRO_HERO_VIDEO / INTRO_FEAT_VIDEO / FLOWER_VIDEO),
