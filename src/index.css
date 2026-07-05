@@ -1,0 +1,96 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark cinematic palette — matching MUMO's Streamlit login/intro — with the
+     same light-blue accent, so it's the same brand, just dark again. */
+  --bg: 200 20% 4%;
+  --surface: 200 16% 8%;
+  --text: 200 30% 96%;
+  --muted: 210 10% 62%;
+  --stroke: 200 16% 18%;
+  --warm: 205 80% 60%;
+
+  /* light-blue accent gradient stops */
+  --w1: #6fb8ec;
+  --w2: #2f7fc4;
+}
+
+* {
+  border-color: hsl(var(--stroke));
+}
+
+html {
+  scroll-behavior: auto; /* Lenis drives smooth scroll */
+}
+
+body {
+  margin: 0;
+  background: hsl(var(--bg));
+  color: hsl(var(--text));
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Warm accent gradient utilities */
+.accent-gradient {
+  background-image: linear-gradient(90deg, var(--w1) 0%, var(--w2) 100%);
+}
+.accent-text {
+  background-image: linear-gradient(90deg, var(--w1) 0%, var(--w2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animated gradient border ring (behind buttons/pills on hover) */
+.gradient-ring {
+  background-image: linear-gradient(90deg, var(--w1), var(--w2), var(--w1));
+  background-size: 200% 100%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* selection + scrollbar */
+::selection {
+  background: rgba(47, 127, 196, 0.22);
+  color: hsl(var(--text));
+}
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--stroke));
+  border-radius: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* GSAP entrance hooks (start hidden; GSAP reveals) */
+.name-reveal,
+.blur-in {
+  will-change: transform, opacity, filter;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
