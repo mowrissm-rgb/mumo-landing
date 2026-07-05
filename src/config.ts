@@ -1,10 +1,8 @@
 // Where the "Launch MUMO" buttons + the post-login handoff send people —
-// the live Streamlit chat app (mowrissm-rgb/MUMO-v0.1 on Streamlit Cloud).
-// The Streamlit app MUST be set to "public" in its Streamlit Cloud sharing
-// settings, or visitors hit Streamlit's own viewer-auth wall before the
-// Supabase ?rt= handoff can log them in.
-export const MUMO_APP_URL =
-  "https://mumo-v01-6jxmuk7oaivyvvqmlcmvi2.streamlit.app";
+// the live MUMO chat app on Hugging Face Spaces (Mowriss/mumo, Docker, 16GB).
+// Moved off Streamlit Community Cloud, whose ~1GB free tier OOM-restarted
+// under the RDKit/Vina/OpenBabel/PLIP stack (slow + intermittent).
+export const MUMO_APP_URL = "https://mowriss-mumo.hf.space";
 
 // The same looping cinematic clips used in the Streamlit app's intro/login
 // pages (src/mumo_chat.py: INTRO_HERO_VIDEO / INTRO_FEAT_VIDEO / FLOWER_VIDEO),
