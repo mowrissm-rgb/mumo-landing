@@ -1,24 +1,25 @@
-import { useState } from "react";
-import LoadingScreen from "../components/LoadingScreen";
-import Navbar from "../components/Navbar";
-import Hero from "../components/Hero";
-import Capabilities from "../components/Capabilities";
-import Pipeline from "../components/Pipeline";
-import Stats from "../components/Stats";
-import Footer from "../components/Footer";
+import Nav from "../components/fx/Nav";
+import Hero from "../components/fx/Hero";
+import StatGrid from "../components/fx/StatGrid";
+import MarqueeBands from "../components/fx/MarqueeBands";
+import DockingTicker from "../components/fx/CryptoTicker";
+import Pipeline from "../components/fx/Pipeline";
+import WhyChooseUs from "../components/fx/WhyChooseUs";
+import FAQ from "../components/fx/FAQ";
+import Footer from "../components/fx/Footer";
 
 export default function LandingPage() {
-  const [loading, setLoading] = useState(true);
-
   return (
-    <div className="bg-bg text-text-primary">
-      {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
-      <Navbar />
+    <div className="relative min-h-screen bg-base text-ink">
+      <Nav />
       <main>
         <Hero />
-        <Capabilities />
+        <StatGrid />
+        <MarqueeBands />
+        <DockingTicker />
         <Pipeline />
-        <Stats />
+        <WhyChooseUs />
+        <FAQ />
         <Footer />
       </main>
     </div>

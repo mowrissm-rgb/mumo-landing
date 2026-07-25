@@ -1,26 +1,27 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ─────────────────────────────────────────────────────────────
+   Fxology — dark neon fintech design tokens
+   (sampled from the reference; see DESIGN.md)
+   ───────────────────────────────────────────────────────────── */
 :root {
-  /* Dark cinematic palette — matching MUMO's Streamlit login/intro — with the
-     same light-blue accent, so it's the same brand, just dark again. */
-  --bg: 200 20% 4%;
-  --surface: 200 16% 8%;
-  --text: 200 30% 96%;
-  --muted: 210 10% 62%;
-  --stroke: 200 16% 18%;
-  --warm: 205 80% 60%;
-
-  /* light-blue accent gradient stops */
-  --w1: #6fb8ec;
-  --w2: #2f7fc4;
+  --bg-base: #121212;
+  --bg-surface: #171717;
+  --bg-card: #292e2f;
+  --bg-nav: #192417;
+  --brand: #4ade80;
+  --brand-bright: #73e178;
+  --brand-glow: #a1eeb6;
+  --brand-deep: #177976;
+  --ink: #eefaf6;
+  --ink-muted: #b2b9a9;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
-  border-color: hsl(var(--stroke));
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 html {
@@ -29,14 +30,15 @@ html {
 
 body {
   margin: 0;
-  background: hsl(var(--bg));
-  color: hsl(var(--text));
-  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg-base);
+  color: var(--ink);
+  font-family: "General Sans", "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-/* Lenis smooth scroll */
+/* ── Lenis smooth scroll (the useLenis hook rides on these) ── */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -51,46 +53,104 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Warm accent gradient utilities */
-.accent-gradient {
-  background-image: linear-gradient(90deg, var(--w1) 0%, var(--w2) 100%);
-}
-.accent-text {
-  background-image: linear-gradient(90deg, var(--w1) 0%, var(--w2) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Animated gradient border ring (behind buttons/pills on hover) */
-.gradient-ring {
-  background-image: linear-gradient(90deg, var(--w1), var(--w2), var(--w1));
-  background-size: 200% 100%;
-  animation: gradient-shift 6s ease infinite;
-}
-
-/* selection + scrollbar */
+/* ── selection + scrollbar, tinted brand green ── */
 ::selection {
-  background: rgba(47, 127, 196, 0.22);
-  color: hsl(var(--text));
+  background: rgba(74, 222, 128, 0.24);
+  color: var(--ink);
 }
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--stroke));
-  border-radius: 6px;
+  background: #2a332a;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #384738;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 
-/* GSAP entrance hooks (start hidden; GSAP reveals) */
-.name-reveal,
-.blur-in {
-  will-change: transform, opacity, filter;
+@layer utilities {
+  /* neon text like the hero highlight word */
+  .text-glow {
+    color: var(--brand-glow);
+    text-shadow: 0 0 12px rgba(74, 222, 128, 0.55), 0 0 42px rgba(74, 222, 128, 0.35);
+  }
+  /* mint→teal gradient text (headline accents, big numerals) */
+  .text-gradient {
+    background-image: linear-gradient(120deg, var(--brand-glow), var(--brand) 45%, var(--brand-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* faint wireframe grid background used across sections */
+  .grid-bg {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  /* radial green bloom behind sections */
+  .bloom::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 60%;
+    background: radial-gradient(60% 100% at 50% 100%, rgba(74, 222, 128, 0.18), transparent 70%);
+    pointer-events: none;
+  }
+  /* edge fade for marquees / testimonial rows */
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  /* 3D tilt entrance container */
+  .persp {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+  }
+  /* pause loops on hover, like the reference ticker */
+  .pause-on-hover:hover * {
+    animation-play-state: paused;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  /* underline-wipe used on nav links */
+  .link-wipe {
+    position: relative;
+  }
+  .link-wipe::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1.5px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: right;
+    background: var(--brand);
+    transition: transform 0.32s var(--ease-expo);
+  }
+  .link-wipe:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+/* ── accessibility: kill motion when requested ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

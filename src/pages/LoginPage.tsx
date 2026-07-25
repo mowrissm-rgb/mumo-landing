@@ -1,11 +1,36 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { AnimatePresence, motion } from "framer-motion";
 import { supabase } from "../lib/supabase";
+import { Logo } from "../components/fx/Nav";
 import { FLOWER_VIDEO, MUMO_APP_URL, SESSION_QUERY_PARAM } from "../config";
 
 type Mode = null | "login" | "signup";
+
+/* Shared control styling, on the landing page's mint/charcoal tokens. The old
+   classes here (bg-text-primary, border-stroke, --w1) were removed in the
+   redesign, which left the buttons with no fill and the inputs with no focus
+   ring at all. */
+const FOCUS_RING =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+
+const PRIMARY_BTN =
+  "flex-1 rounded-full text-sm px-6 py-3 bg-brand text-base font-semibold " +
+  "transition-all hover:shadow-glow hover:brightness-105 disabled:opacity-50 " +
+  FOCUS_RING;
+
+const SECONDARY_BTN =
+  "flex-1 rounded-full text-sm px-6 py-3 border border-white/15 text-ink font-medium " +
+  "transition-all hover:border-brand/60 hover:text-brand-glow hover:bg-brand/5 " +
+  FOCUS_RING;
+
+const FIELD =
+  "rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3 text-sm text-ink " +
+  "placeholder:text-ink-muted outline-none transition-colors focus:border-brand " +
+  "focus:ring-1 focus:ring-brand/40";
+
+const QUIET_BTN =
+  "text-xs text-ink-muted hover:text-brand transition-colors text-center rounded " + FOCUS_RING;
 
 export default function LoginPage() {
   const [mode, setMode] = useState<Mode>(null);
@@ -93,7 +118,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-bg text-text-primary flex flex-col items-center px-6 pt-10 pb-16">
+    <div className="relative min-h-screen overflow-hidden bg-base text-ink flex flex-col items-center px-6 pt-10 pb-16">
       {/* same flower clip, full-bleed, blurred + dimmed — an ambient backdrop
           behind the featured circular video rather than an empty dark page */}
       <video
@@ -106,28 +131,25 @@ export default function LoginPage() {
       >
         <source src={FLOWER_VIDEO} type="video/mp4" />
       </video>
-      <div className="absolute inset-0 z-[1] bg-bg/70" />
+      <div className="absolute inset-0 z-[1] bg-base/75" />
       <div
         className="absolute inset-0 z-[1] pointer-events-none"
         style={{
           background:
-            "radial-gradient(700px 500px at 50% 30%, rgba(47,127,196,0.14), transparent 65%)",
+            "radial-gradient(700px 500px at 50% 30%, rgba(74,222,128,0.14), transparent 65%)",
         }}
       />
 
-      <Link
-        to="/"
-        className="relative z-10 self-start md:self-center font-display italic text-xl accent-text mb-8"
-      >
-        mumo
-      </Link>
+      <div className="relative z-10 self-start md:self-center mb-8">
+        <Logo />
+      </div>
 
       <div
         ref={flower}
         className="relative z-10 w-[240px] h-[240px] md:w-[280px] md:h-[280px] rounded-full overflow-hidden"
         style={{
           boxShadow:
-            "0 0 70px -12px rgba(111,184,236,0.45), inset 0 0 0 1px rgba(255,255,255,0.08)",
+            "0 0 70px -12px rgba(74,222,128,0.38), inset 0 0 0 1px rgba(255,255,255,0.08)",
         }}
       >
         <video
@@ -142,10 +164,10 @@ export default function LoginPage() {
         </video>
       </div>
 
-      <p className="relative z-10 font-display italic text-xl md:text-2xl text-text-primary text-center mt-8 max-w-md">
+      <p className="relative z-10 font-display text-xl md:text-2xl text-ink text-center mt-8 max-w-md">
         "Every cure begins with a single question."
       </p>
-      <p className="relative z-10 text-sm text-muted mb-8">Sign in to begin your discovery.</p>
+      <p className="relative z-10 text-sm text-ink-muted mb-8">Sign in to begin your discovery.</p>
 
       <div className="relative z-10 w-full max-w-sm">
         <AnimatePresence mode="wait">
@@ -160,13 +182,13 @@ export default function LoginPage() {
             >
               <button
                 onClick={() => chooseMode("login")}
-                className="flex-1 rounded-full text-sm px-6 py-3 bg-text-primary text-bg font-medium hover:scale-105 transition-transform"
+                className={PRIMARY_BTN}
               >
                 Log in
               </button>
               <button
                 onClick={() => chooseMode("signup")}
-                className="flex-1 rounded-full text-sm px-6 py-3 border-2 border-stroke text-text-primary font-medium hover:scale-105 hover:border-transparent transition-all"
+                className={SECONDARY_BTN}
               >
                 Sign up
               </button>
@@ -186,39 +208,35 @@ export default function LoginPage() {
               <input
                 type="email"
                 required
+                autoComplete="email"
+                aria-label="Email address"
                 placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3 text-sm text-text-primary placeholder:text-muted outline-none focus:border-[var(--w1)] transition-colors"
+                className={FIELD}
               />
               <input
                 type="password"
                 required
+                autoComplete="current-password"
+                aria-label="Password"
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3 text-sm text-text-primary placeholder:text-muted outline-none focus:border-[var(--w1)] transition-colors"
+                className={FIELD}
               />
-              <button
-                type="submit"
-                disabled={loading}
-                className="rounded-full text-sm px-6 py-3 bg-text-primary text-bg font-medium hover:scale-[1.02] transition-transform disabled:opacity-50"
-              >
+              <button type="submit" disabled={loading} className={PRIMARY_BTN}>
                 {loading ? "Logging in…" : "Log in"}
               </button>
               {unconfirmedEmail && (
-                <button
-                  type="button"
-                  onClick={handleResend}
-                  className="rounded-full text-sm px-6 py-2.5 border border-stroke text-text-primary hover:border-transparent hover:scale-[1.02] transition-all"
-                >
+                <button type="button" onClick={handleResend} className={SECONDARY_BTN}>
                   Resend confirmation email
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => chooseMode("signup")}
-                className="text-xs text-muted hover:text-text-primary transition-colors text-center"
+                className={QUIET_BTN}
               >
                 New here? Create an account
               </button>
@@ -238,31 +256,31 @@ export default function LoginPage() {
               <input
                 type="email"
                 required
+                autoComplete="email"
+                aria-label="Email address"
                 placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3 text-sm text-text-primary placeholder:text-muted outline-none focus:border-[var(--w1)] transition-colors"
+                className={FIELD}
               />
               <input
                 type="password"
                 required
                 minLength={6}
+                autoComplete="new-password"
+                aria-label="Password, at least 6 characters"
                 placeholder="Password (at least 6 characters)"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3 text-sm text-text-primary placeholder:text-muted outline-none focus:border-[var(--w1)] transition-colors"
+                className={FIELD}
               />
-              <button
-                type="submit"
-                disabled={loading}
-                className="rounded-full text-sm px-6 py-3 bg-text-primary text-bg font-medium hover:scale-[1.02] transition-transform disabled:opacity-50"
-              >
+              <button type="submit" disabled={loading} className={PRIMARY_BTN}>
                 {loading ? "Creating account…" : "Create account"}
               </button>
               <button
                 type="button"
                 onClick={() => chooseMode("login")}
-                className="text-xs text-muted hover:text-text-primary transition-colors text-center"
+                className={QUIET_BTN}
               >
                 Already have an account? Log in
               </button>
