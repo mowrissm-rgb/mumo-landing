@@ -1,9 +1,14 @@
 import { useMemo, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { CTAPair, Eyebrow, RevealHeading, cx } from "./primitives";
+import { HeroBackdrop, type BackgroundVariant } from "./backgrounds";
 
-/* decorative floating numbers + wireframe + particle field */
-function HeroBackground() {
+/** Which hero backdrop ships. Swap this one value to change the site —
+ *  "footage" | "molecular" | "aurora" are all implemented in ./backgrounds. */
+export const DEFAULT_HERO_BG: BackgroundVariant = "footage";
+
+/* shared foreground decoration, layered over whichever backdrop is chosen */
+function HeroBackground({ variant }: { variant: BackgroundVariant }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -30,8 +35,8 @@ function HeroBackground() {
 
   return (
     <div ref={ref} className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* base radial glow */}
-      <div className="absolute left-1/2 top-[38%] h-[60vh] w-[80vw] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(74,222,128,0.16),transparent_62%)] blur-2xl" />
+      {/* the swappable part — each variant brings its own glow */}
+      <HeroBackdrop variant={variant} />
       {/* faint grid */}
       <div className="grid-bg absolute inset-0 opacity-60 [mask-image:radial-gradient(75%_60%_at_50%_40%,#000,transparent)]" />
 
@@ -39,8 +44,12 @@ function HeroBackground() {
       <div className="absolute -right-24 top-24 h-[420px] w-[420px] rounded-full border border-brand/10 animate-spin-slower" />
       <div className="absolute -left-32 bottom-4 h-[340px] w-[340px] rotate-45 border border-white/[0.05] animate-spin-slower" style={{ animationDirection: "reverse" }} />
 
-      {/* parallax particle field */}
-      <motion.div className="absolute inset-0" style={{ y: reduce ? 0 : yNear }}>
+      {/* parallax particle field — the molecular backdrop draws its own atoms,
+          so adding these on top of it just makes the field look noisy */}
+      <motion.div
+        className={cx("absolute inset-0", variant === "molecular" && "hidden")}
+        style={{ y: reduce ? 0 : yNear }}
+      >
         {dots.map((d, i) => (
           <span
             key={i}
@@ -85,10 +94,10 @@ function Callout({ icon, children }: { icon: React.ReactNode; children: React.Re
   );
 }
 
-export default function Hero() {
+export default function Hero({ variant = DEFAULT_HERO_BG }: { variant?: BackgroundVariant }) {
   return (
     <section id="top" className="relative flex min-h-screen items-center px-6 pt-28">
-      <HeroBackground />
+      <HeroBackground variant={variant} />
 
       <div className="relative z-10 mx-auto w-full max-w-[1240px]">
         <div className="max-w-3xl">
